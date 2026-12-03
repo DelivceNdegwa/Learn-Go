@@ -11,12 +11,22 @@ func main() {
 	fmt.Println("#####TODO LIST####")
 	fmt.Println("My tasks:", todoItems)
 
-	// For loop
-	displaySlice(todoItems)
+	result := addTodo(todoItems, "Go for a run", 3)
+	displaySlice(result)
 }
 
 func displaySlice(s []string) {
 	for i, item := range s {
 		fmt.Printf("%d. %s\n", i+1, item)
 	}
+}
+
+func addTodo(mySlice []string, newTodo string, limit int) []string {
+	length := len(mySlice)
+	if length >= limit {
+		fmt.Printf("List limit of %d reached, unable to add new todo %s\n", limit, newTodo)
+		return []string{}
+	}
+	result := append(mySlice, newTodo)
+	return result
 }
