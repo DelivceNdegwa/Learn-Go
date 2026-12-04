@@ -2,31 +2,40 @@ package main
 
 import "fmt"
 
+/*
+I am going to create a shopping list creater on budget
+- One will set the budget they need
+- They can then start adding items and their price
+*/
+var totalSpent int = 0
+
+func addShoppingList(shoppingList []string, shoppingItem string, price int) []string {
+	shoppingList = append(shoppingList, shoppingItem)
+	totalSpent += price
+	return shoppingList
+}
+
+func checkBudget(setBudget int) bool {
+	if totalSpent > setBudget {
+		return false
+	}
+	return true
+}
+
 func main() {
-	task1 := "Learn GO basics"
-	task2 := "Build a simple HTTP Server in GO"
-	task3 := "Start diving into more go"
-
-	todoItems := []string{task1, task2, task3}
-	fmt.Println("#####TODO LIST####")
-	fmt.Println("My tasks:", todoItems)
-
-	result := addTodo(todoItems, "Go for a run", 3)
-	displaySlice(result)
-}
-
-func displaySlice(s []string) {
-	for i, item := range s {
-		fmt.Printf("%d. %s\n", i+1, item)
+	fmt.Println("SHOPPING LIST MAKER")
+	var shoppingList []string
+	myBudget := 3000
+	shoppingList = addShoppingList(shoppingList, "Soap", 400)
+	shoppingList = addShoppingList(shoppingList, "Flour", 600)
+	shoppingList = addShoppingList(shoppingList, "Rice", 1200)
+	for _, receiptMessage := range shoppingList {
+		fmt.Printf("Added %s\n", receiptMessage)
 	}
-}
-
-func addTodo(mySlice []string, newTodo string, limit int) []string {
-	length := len(mySlice)
-	if length >= limit {
-		fmt.Printf("List limit of %d reached, unable to add new todo %s\n", limit, newTodo)
-		return []string{}
+	onBudget := "No"
+	fmt.Println(checkBudget(myBudget))
+	if checkBudget(myBudget) {
+		onBudget = "Yes"
 	}
-	result := append(mySlice, newTodo)
-	return result
+	fmt.Printf("Were you on budget?: %s, you spent %d, and your budget was %d\n", onBudget, totalSpent, myBudget)
 }
