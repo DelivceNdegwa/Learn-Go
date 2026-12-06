@@ -48,8 +48,10 @@ B. Non GC Managed Memory
 1. C Allocations - Memory allocated by C libraries goes through the CGO
 2. Memory mapped files - Files or regions mapped into the process address space
 3. Other OS allocations - Memory consumed by external libraries or other external resources
+
+
 */
 
 func main() {
-	fmt.Println("Memory management")
+	fmt.Println("A class on memory management and garbage collection")
 }
