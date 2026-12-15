@@ -15,7 +15,7 @@ Declaring a pointer
 - It can be declared using var, just like a normal variable with the difference being, including '*' before the datatype, and on this it is
 important to include the datatype of the pointer. If just declared, its value at that point is nil, as opposed to 0 if for an integer variable, or ""
 for a string variable
-i.e var ptr *string - Would create a  string pointer
+i.e var ptr *string - Would create a string pointer
 
 
 Referencing an existing memory address from a variable using a pointer
