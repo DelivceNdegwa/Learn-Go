@@ -23,7 +23,7 @@ Garbage Collection
 - It happens automatically
 - An item has to become nil or out of scope
 - GOGC variable in(go env), sets the initial garbage collection target percentage
-
+- It uses the mark and sweep algorithm, where marking involves getting the memory that is still live, i.e they are still being used y the a
 Definitions
 1. Allocation: This is the total memory allocated it includes the live, new and garbage memory
 2. Live memory/data: This is data still accessible by the program
@@ -47,8 +47,7 @@ like heap objects.
 B. Non GC Managed Memory
 1. C Allocations - Memory allocated by C libraries goes through the CGO
 2. Memory mapped files - Files or regions mapped into the process address space
-3. Other OS allocations - Memory consumed by external libraries or other external resources
-
+3. Other OS allocations - Memory consumed by external libraries or other external resourc
 
 */
 

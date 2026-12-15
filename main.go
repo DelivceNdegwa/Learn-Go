@@ -15,3 +15,8 @@ func home(writer http.ResponseWriter, request *http.Request) {
 	var welcome = "TODOLIST IS HERE testing"
 	fmt.Fprintln(writer, welcome)
 }
+
+/*
+GOLANG TYPES
+
+*/
